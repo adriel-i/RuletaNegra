@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrativo - Ruleta Virtual</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/admin/css/admin.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <h1>🔐 Panel Administrativo</h1>
+                    <p>Ruleta Virtual de Premios</p>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="login-button">
+                        <span>Ingresar</span>
+                    </button>
+                </form>
+                <div id="loginError" class="login-error" style="display: none;">
+                    Contraseña incorrecta
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-dashboard" style="display: none;">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <span class="logo-icon">⚙️</span>
+                        <h1>Panel Admin</h1>
+                    </div>
+                    <button id="logoutButton" class="logout-button">
+                        <span>Cerrar Sesión</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="container">
+                <!-- Stats Overview -->
+                <section class="stats-section">
+                    <h2>Estadísticas Generales</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-content">
+                                <h3 id="totalParticipants">-</h3>
+                                <p>Total Participantes</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🎁</div>
+                            <div class="stat-content">
+                                <h3 id="totalPrizes">-</h3>
+                                <p>Premios Configurados</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🌐</div>
+                            <div class="stat-content">
+                                <h3 id="uniqueIPs">-</h3>
+                                <p>IPs Únicas</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-content">
+                                <h3 id="conversionRate">-</h3>
+                                <p>Tasa de Conversión</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tabs Navigation -->
+                <div class="tabs-navigation">
+                    <button class="tab-button active" data-tab="participants">
+                        <span>👥 Participantes</span>
+                    </button>
+                    <button class="tab-button" data-tab="prizes">
+                        <span>🎁 Premios</span>
+                    </button>
+                    <button class="tab-button" data-tab="settings">
+                        <span>⚙️ Configuración</span>
+                    </button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tabs-content">
+                    <!-- Participants Tab -->
+                    <div id="participantsTab" class="tab-content active">
+                        <div class="tab-header">
+                            <h2>Lista de Participantes</h2>
+                            <div class="tab-actions">
+                                <button id="refreshParticipants" class="btn-secondary">
+                                    <span>🔄 Actualizar</span>
+                                </button>
+                                <button id="exportParticipants" class="btn-primary">
+                                    <span>📥 Exportar</span>
+                                </button>
+                                <button id="resetParticipants" class="btn-danger">
+                                    <span>🗑️ Reiniciar Todo</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="participants-table-container">
+                            <table class="participants-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>IP Address</th>
+                                        <th>Premio Ganado</th>
+                                        <th>Fecha y Hora</th>
+                                        <th>Código Verificación</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="participantsTableBody">
+                                    <!-- Se cargará dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Prizes Tab -->
+                    <div id="prizesTab" class="tab-content">
+                        <div class="tab-header">
+                            <h2>Configuración de Premios</h2>
+                            <div class="tab-actions">
+                                <button id="addPrize" class="btn-primary">
+                                    <span>➕ Agregar Premio</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="prizes-table-container">
+                            <table class="prizes-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Probabilidad</th>
+                                        <th>Color</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="prizesTableBody">
+                                    <!-- Se cargará dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div id="settingsTab" class="tab-content">
+                        <div class="tab-header">
+                            <h2>Configuración del Sistema</h2>
+                        </div>
+                        
+                        <div class="settings-grid">
+                            <div class="setting-card">
+                                <h3>🔐 Seguridad</h3>
+                                <div class="setting-item">
+                                    <label>Cambiar Contraseña Admin</label>
+                                    <input type="password" id="newPassword" placeholder="Nueva contraseña">
+                                    <button class="btn-secondary" onclick="changeAdminPassword()">Cambiar</button>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-card">
+                                <h3>📊 Estadísticas</h3>
+                                <div class="setting-item">
+                                    <button class="btn-primary" onclick="loadDetailedStats()">Actualizar Estadísticas</button>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-card">
+                                <h3>🗑️ Mantenimiento</h3>
+                                <div class="setting-item">
+                                    <button class="btn-danger" onclick="confirmResetAll()">Reiniciar Sistema Completo</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Prize Modal -->
+    <div id="prizeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="prizeModalTitle">Agregar Premio</h3>
+                <button class="modal-close" id="closePrizeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="prizeForm">
+                    <input type="hidden" id="prizeId">
+                    <div class="form-group">
+                        <label for="prizeName">Nombre del Premio</label>
+                        <input type="text" id="prizeName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prizeProbability">Probabilidad</label>
+                        <div class="probability-input-container">
+                            <input type="number" id="prizeProbability" step="0.01" min="0" max="1" required placeholder="0.22">
+                            <span class="probability-display" id="probabilityDisplay">22.0%</span>
+                        </div>
+                        <small class="form-hint">Ingresa un valor entre 0.0 (0%) y 1.0 (100%). Ejemplo: 0.22 = 22%</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="prizeColor">Color</label>
+                        <input type="color" id="prizeColor" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prizeIcon">Icono del Premio</label>
+                        <div class="icon-upload-container">
+                            <input type="file" id="prizeIcon" accept="image/*" style="display: none;">
+                            <div class="icon-preview" id="iconPreview">
+                                <span class="icon-placeholder">📷</span>
+                            </div>
+                            <button type="button" class="btn-secondary" id="uploadIconBtn">
+                                <span>📁 Cargar Imagen</span>
+                            </button>
+                            <button type="button" class="btn-danger" id="removeIconBtn" style="display: none;">
+                                <span>🗑️ Eliminar</span>
+                            </button>
+                        </div>
+                        <small class="form-hint">Carga una imagen para el icono del premio (PNG, JPG, SVG). Si no carga, se usará un emoji predeterminado.</small>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelPrizeModalBtn">Cancelar</button>
+                        <button type="submit" class="btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirmar Acción</h3>
+                <button class="modal-close" id="closeConfirmModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">¿Estás seguro de realizar esta acción?</p>
+                <div class="form-actions">
+                    <button class="btn-secondary" id="cancelConfirmModalBtn">Cancelar</button>
+                    <button class="btn-danger" id="confirmButton">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="messageContainer" class="message-container"></div>
+
+    <!-- JavaScript -->
+    <script src="/admin/js/admin.js"></script>
+</body>
+</html>

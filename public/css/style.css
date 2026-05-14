@@ -1,0 +1,1124 @@
+/* ===== VARIABLES GORRA NEGRA TATUAJES hero ===== */
+:root {
+    /* Paleta Principal */
+    --primary-color: #00B8D9; /* Azul neón/turquesa del logo */
+    --secondary-color: #00E5FF; /* Azul neón más brillante */
+    --accent-color: #00ACC1; /* Azul más oscuro */
+    
+    /* Colores Base */
+    --black-deep: #000000; /* Negro profundo */
+    --black-gray: #111111; /* Negro grisáceo */
+    --dark-gray: #1A1A1A; /* Gris oscuro */
+    --medium-gray: #2A2A2A; /* Gris medio */
+    --light-gray: #3A3A3A; /* Gris claro */
+    --white-soft: #F5F5F5; /* Blanco suave */
+    
+    /* Gradientes */
+    --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    --gradient-dark: linear-gradient(135deg, var(--black-deep), var(--black-gray));
+    --gradient-roulette: radial-gradient(circle at center, var(--dark-gray), var(--black-deep));
+    
+    /* Efectos */
+    --glow-blue: 0 0 20px rgba(0, 184, 217, 0.5);
+    --glow-blue-strong: 0 0 40px rgba(0, 184, 217, 0.8);
+    --shadow-dark: 0 10px 30px rgba(0, 0, 0, 0.8);
+    --shadow-neon: 0 0 30px rgba(0, 184, 217, 0.3);
+    
+    /* Tipografías */
+    --font-serif: 'Cinzel', 'Playfair Display', serif;
+    --font-sans: 'Montserrat', 'Poppins', sans-serif;
+    
+    /* Transiciones */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.2s ease;
+    --white: #ffffff;
+    --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    --gradient-accent: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    --border-radius: 12px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    color: var(--white-soft);
+    background: var(--gradient-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Fondo con textura sutil */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(0, 184, 217, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 184, 217, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+body > * {
+    position: relative;
+    z-index: 2;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== LOADER GORRA NEGRA ===== */
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--black-deep);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.3s ease;
+}
+
+.loader.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 3px solid var(--dark-gray);
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+    box-shadow: var(--glow-blue);
+}
+
+.loader p {
+    color: var(--white-soft);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.8;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== HEADER GORRA NEGRA ===== */
+.header {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(20px);
+    padding: 1rem 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-dark), 0 0 15px rgba(0, 184, 217, 0.3);
+    border-bottom: 1px solid var(--primary-color);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: center;
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+    filter: drop-shadow(0 0 10px rgba(0, 184, 217, 0.5));
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 10px rgba(0, 184, 217, 0.5)); }
+    to { filter: drop-shadow(0 0 20px rgba(0, 184, 217, 0.8)); }
+}
+
+.logo h1 {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--white-soft);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: var(--glow-blue);
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.header-stats {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    width: 100%;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 10px 20px;
+    background: rgba(0, 184, 217, 0.1);
+    border: 1px solid rgba(0, 184, 217, 0.3);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+}
+
+.stat-number {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-shadow: var(--glow-blue);
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--white-soft);
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ===== MAIN ===== */
+.main {
+    padding: 8rem 0 4rem;
+}
+
+/* ===== HERO GORRA NEGRA ===== */
+.hero {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--white-soft);
+    padding: 4rem 0 2rem;
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0, 184, 217, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+}
+
+.hero-title {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: var(--glow-blue);
+    animation: fadeInUp 0.8s ease;
+}
+
+.hero-subtitle {
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    color: var(--white-soft);
+    animation: fadeInUp 0.8s ease 0.2s both;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 184, 217, 0.1);
+    border: 1px solid rgba(0, 184, 217, 0.3);
+    backdrop-filter: blur(10px);
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    box-shadow: var(--glow-blue);
+    animation: fadeInUp 0.8s ease 0.4s both;
+    font-weight: 600;
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== ROULETTE SECTION GORRA NEGRA ===== */
+.roulette-section {
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.roulette-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.roulette-wrapper {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid rgba(0, 184, 217, 0.3);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow-neon);
+    text-align: center;
+    backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+}
+
+.roulette-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(0, 184, 217, 0.1) 45deg,
+        transparent 90deg,
+        rgba(0, 184, 217, 0.1) 135deg,
+        transparent 180deg,
+        rgba(0, 184, 217, 0.1) 225deg,
+        transparent 270deg,
+        rgba(0, 184, 217, 0.1) 315deg,
+        transparent 360deg
+    );
+    animation: rotate 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.roulette-canvas-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 2rem;
+    z-index: 1;
+}
+
+#rouletteCanvas {
+    max-width: 100%;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: var(--shadow-xl);
+}
+
+.roulette-pointer {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.pointer-arrow {
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 40px solid var(--primary-color);
+    filter: drop-shadow(0 0 20px rgba(0, 184, 217, 0.8));
+    animation: pointerGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pointerGlow {
+    from { filter: drop-shadow(0 0 20px rgba(0, 184, 217, 0.8)); }
+    to { filter: drop-shadow(0 0 30px rgba(0, 184, 217, 1)); }
+}
+
+.spin-button-container {
+    margin-top: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.spin-button {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: var(--white-soft);
+    border: 2px solid var(--primary-color);
+    padding: 1.25rem 3rem;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    box-shadow: var(--glow-blue);
+}
+
+.spin-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.spin-button:hover::before {
+    left: 100%;
+}
+
+.spin-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glow-blue-strong);
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+}
+
+.spin-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.spin-button.spinning {
+    animation: buttonPulse 1s ease-in-out infinite;
+}
+
+@keyframes buttonPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.spin-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-xl);
+}
+
+.spin-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.spin-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.spin-button .button-icon {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.spin-button:hover:not(:disabled) .button-icon {
+    transform: rotate(360deg);
+}
+
+.spin-button.spinning {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ===== PRIZES LIST GORRA NEGRA ===== */
+.prizes-list {
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(0, 184, 217, 0.3);
+    border-radius: 20px;
+    padding: 2rem;
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-neon);
+}
+
+.prizes-title {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: var(--glow-blue);
+}
+
+.prizes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.prize-item {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 184, 217, 0.2);
+    padding: 1.5rem;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.prize-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0, 184, 217, 0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.prize-item:hover::before {
+    opacity: 1;
+}
+
+.prize-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    box-shadow: var(--glow-blue);
+}
+
+.prize-color {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    border: 2px solid var(--primary-color);
+    box-shadow: var(--glow-blue);
+    position: relative;
+    z-index: 2;
+}
+
+.prize-name {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--white-soft);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 2;
+}
+
+.prize-probability {
+    font-size: 0.875rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+    opacity: 0.7;
+}
+
+/* ===== MODALS GORRA NEGRA ===== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(20px);
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid rgba(0, 184, 217, 0.3);
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-neon);
+    animation: slideUp 0.3s ease;
+    backdrop-filter: blur(20px);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(0, 184, 217, 0.3);
+    background: rgba(0, 184, 217, 0.05);
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.modal-header h3 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--primary-color);
+    opacity: 0.7;
+    transition: var(--transition-smooth);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    padding: 0;
+}
+
+.modal-close:hover {
+    opacity: 1;
+    background: rgba(0, 184, 217, 0.1);
+    transform: scale(1.1);
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+.prize-result {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.prize-result-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 20px rgba(0, 184, 217, 0.5));
+    animation: prizeGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes prizeGlow {
+    from { filter: drop-shadow(0 0 20px rgba(0, 184, 217, 0.5)); }
+    to { filter: drop-shadow(0 0 30px rgba(0, 184, 217, 0.8)); }
+}
+
+.prize-result-title {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.prize-result-code {
+    font-family: monospace;
+    font-size: 1.2rem;
+    color: var(--white-soft);
+    background: rgba(0, 184, 217, 0.1);
+    border: 1px solid rgba(0, 184, 217, 0.3);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    display: inline-block;
+    margin: 1rem 0;
+}
+
+.prize-result p {
+    margin: 0.5rem 0;
+    color: var(--white-soft);
+}
+
+/* Estilos para código de verificación */
+.verification-code {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: rgba(0, 184, 217, 0.1);
+    border: 2px solid rgba(0, 184, 217, 0.3);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.code-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0 0 0.5rem 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.code-display {
+    font-family: 'Courier New', monospace;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #00B8D9;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 184, 217, 0.5);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin: 0.5rem 0;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 184, 217, 0.5);
+}
+
+.code-instruction {
+    font-size: 0.9rem;
+    color: var(--white-soft);
+    margin: 0.75rem 0 0 0;
+    line-height: 1.4;
+}
+
+.already-participated-content,
+.error-content {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.already-participated-content .icon,
+.error-content .icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.result-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-share,
+.btn-download,
+.btn-close {
+    padding: 0.75rem 2rem;
+    border: 2px solid var(--primary-color);
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-share,
+.btn-download {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: var(--white-soft);
+    box-shadow: var(--glow-blue);
+}
+
+.btn-share::before,
+.btn-download::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-share:hover::before,
+.btn-download:hover::before {
+    left: 100%;
+}
+
+.btn-share:hover,
+.btn-download:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glow-blue-strong);
+}
+
+.btn-close {
+    background: rgba(0, 0, 0, 0.6);
+    color: var(--white-soft);
+    border-color: rgba(0, 184, 217, 0.5);
+}
+
+.btn-close:hover {
+    background: rgba(0, 184, 217, 0.1);
+    transform: translateY(-2px);
+    box-shadow: var(--glow-blue);
+}
+
+/* ===== FOOTER GORRA NEGRA ===== */
+.footer {
+    background: rgba(0, 0, 0, 0.9);
+    border-top: 1px solid rgba(0, 184, 217, 0.3);
+    backdrop-filter: blur(20px);
+    padding: 2rem 0;
+    text-align: center;
+    margin-top: auto;
+}
+
+.footer p {
+    color: var(--white-soft);
+    opacity: 0.7;
+    margin: 0.5rem 0;
+}
+
+.footer .logo {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 10px rgba(0, 184, 217, 0.5));
+}
+
+.footer .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.footer .social-links a {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    transition: var(--transition-smooth);
+}
+
+.footer .social-links a:hover {
+    color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.logo-img {
+    height: 80px;
+    width: auto;
+    max-width: 80px;
+}
+/* ===== RESPONSIVE GORRA NEGRA ===== */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .header .container {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+        text-align: center;
+        padding: 1rem 0;
+    }
+    
+    .header {
+        padding: 1.5rem 0;
+    }
+    
+    .logo h1 {
+        font-size: 1.1rem;
+        line-height: 1.3;
+    }
+    
+    .logo {
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+        align-items: center;
+    }
+    
+    .logo-img {
+        height: 60px;
+        max-width: 60px;
+    }
+    
+    .main {
+        padding: 7rem 0 4rem;
+    }
+    
+    .hero {
+        padding: 2rem 0 1rem;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .hero-badge {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+    
+    .roulette-container {
+        gap: 2rem;
+    }
+    
+    .roulette-wrapper {
+        padding: 1.5rem;
+    }
+    
+    #rouletteCanvas {
+        width: 280px;
+        height: 280px;
+    }
+    
+    .spin-button {
+        padding: 1rem 2rem;
+        font-size: 1.2rem;
+    }
+    
+    .prizes-list {
+        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    .prizes-title {
+        font-size: 1.5rem;
+    }
+    
+    .prizes-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 0.75rem;
+    }
+    
+    .prize-item {
+        padding: 1rem;
+    }
+    
+    .modal-content {
+        width: 95%;
+        max-height: 85vh;
+    }
+    
+    .modal-header {
+        padding: 1rem;
+    }
+    
+    .modal-header h3 {
+        font-size: 1.2rem;
+    }
+    
+    .modal-body {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .prizes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 1rem;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    #rouletteCanvas {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .spin-button {
+        padding: 0.875rem 1.5rem;
+        font-size: 1rem;
+    }
+    
+    .footer {
+        padding: 1.5rem 0;
+    }
+    
+    .footer .social-links {
+        gap: 0.75rem;
+    }
+}
+    
+    .result-actions {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .btn-share,
+    .btn-download,
+    .btn-close {
+        width: 100%;
+    }
+
+    
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.75rem;
+    }
+    
+    .logo h1 {
+        font-size: 1.25rem;
+    }
+    
+    .stat-number {
+        font-size: 1.25rem;
+    }
+    
+    #rouletteCanvas {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .spin-button {
+        padding: 0.875rem 1.5rem;
+        font-size: 1.125rem;
+    }
+    
+    .prizes-list {
+        padding: 1.5rem;
+    }
+    
+    .modal-body {
+        padding: 1.5rem;
+    }
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===== FOCUS STATES ===== */
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    .header,
+    .footer,
+    .spin-button,
+    .modal {
+        display: none !important;
+    }
+    
+    body {
+        background: var(--white);
+    }
+    
+    .roulette-wrapper,
+    .prizes-list {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎰 Gorra Negra Tatuajes | Ruleta Virtual de Premios</title>
+    <meta name="description" content="Gorra Negra Tatuajes - Gira la ruleta y gana increíbles premios de arte y tatuajes">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/public/css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎰</text></svg>">
+</head>
+<body>
+    <!-- Loader -->
+    <div id="loader" class="loader">
+        <div class="spinner"></div>
+        <p>Cargando...</p>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="/public/images/gorra_negra.png" class="logo-img" alt="Gorra Negra Tatuajes">
+                <h1>Gorra Negra Tatuajes</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h2 class="hero-title">Arte en tu Piel</h2>
+                    <p class="hero-subtitle">Gira la ruleta y gana premios exclusivos de tatuajes</p>
+                    
+                </div>
+            </section>
+
+            <!-- Roulette Section -->
+            <section class="roulette-section">
+                <div class="roulette-container">
+                    <div class="roulette-wrapper">
+                        <!-- Canvas Ruleta -->
+                        <div class="roulette-canvas-container">
+                            <canvas id="rouletteCanvas" width="400" height="400"></canvas>
+                            <div class="roulette-pointer">
+                                <div class="pointer-arrow"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Botón de girar -->
+                        <div class="spin-button-container">
+                            <button id="spinButton" class="spin-button">
+                                <span class="button-text">GIRAR RULETA</span>
+                                <span class="button-icon">🎰</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Premios -->
+                    <div class="prizes-list">
+                        <h3 class="prizes-title">Premios Disponibles</h3>
+                        <div id="prizesContainer" class="prizes-grid">
+                            <!-- Los premios se cargarán dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="modalTitle">¡Felicidades!</h3>
+                        <button class="modal-close" id="closeResultModalBtn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="prize-result">
+                            <div class="prize-icon" id="prizeIcon">🎁</div>
+                            <h4 id="prizeName">Premio</h4>
+                            <p id="prizeMessage">Has ganado un premio increíble</p>
+                            <div class="verification-code" id="verificationCode" style="display: none;">
+                                <p class="code-title">🎫 Código de Verificación:</p>
+                                <div class="code-display" id="codeDisplay"></div>
+                                <p class="code-instruction">Presenta este código en nuestro estudio de tatuajes para reclamar tu premio</p>
+                            </div>
+                        </div>
+                        <div class="result-actions">
+                            <button class="btn-download" id="downloadBtn">Descargar Comprobante</button>
+                            <button class="btn-close" id="closeResultModalBtn2">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Already Participated Modal -->
+            <div id="alreadyParticipatedModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>¡Ya Participaste!</h3>
+                        <button class="modal-close" id="closeAlreadyParticipatedModalBtn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="already-participated-content">
+                            <div class="icon">😊</div>
+                            <p>Ya has utilizado tu oportunidad en esta ruleta.</p>
+                            <p>¡Gracias por participar! Vuelve en nuestros próximos eventos.</p>
+                        </div>
+                        <div class="result-actions">
+                            <button class="btn-close" id="closeAlreadyParticipatedModalBtn2">Entendido</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Modal -->
+            <div id="errorModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Oops!</h3>
+                        <button class="modal-close" id="closeErrorModalBtn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="error-content">
+                            <div class="icon">😅</div>
+                            <p id="errorMessage">Ha ocurrido un error. Por favor, inténtalo de nuevo.</p>
+                        </div>
+                        <div class="result-actions">
+                            <button class="btn-close" id="closeErrorModalBtn2">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="logo">🎰</div>
+            <p>&copy; 2024 Gorra Negra Tatuajes. Todos los derechos reservados.</p>
+            <p>Estudio Premium de Tatuajes</p>
+            <div class="social-links">
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="Facebook">📘</a>
+                <a href="#" title="WhatsApp">💬</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="/public/js/app.js"></script>
+    <script src="/public/js/roulette.js"></script>
+</body>
+</html>
