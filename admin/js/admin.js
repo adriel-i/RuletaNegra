@@ -96,6 +96,22 @@ function setupActionButtons() {
     if (prizeIcon) {
         prizeIcon.addEventListener('change', handleIconUpload);
     }
+    
+    // Settings buttons
+    const changePasswordBtn = document.getElementById('changePasswordBtn');
+    if (changePasswordBtn) {
+        changePasswordBtn.addEventListener('click', changeAdminPassword);
+    }
+    
+    const loadStatsBtn = document.getElementById('loadStatsBtn');
+    if (loadStatsBtn) {
+        loadStatsBtn.addEventListener('click', loadDetailedStats);
+    }
+    
+    const resetSystemBtn = document.getElementById('resetSystemBtn');
+    if (resetSystemBtn) {
+        resetSystemBtn.addEventListener('click', confirmResetAll);
+    }
 }
 
 // ===== ICON UPLOAD FUNCTIONS =====
@@ -721,7 +737,46 @@ async function changeAdminPassword() {
         return;
     }
     
-    showMessage('Función de cambio de contraseña no implementada en esta versión', 'warning');
+    if (newPassword.length < 6) {
+        showMessage('La contraseña debe tener al menos 6 caracteres', 'warning');
+        return;
+    }
+    
+    // Pedir contraseña actual para verificar
+    const currentPassword = prompt('Ingresa tu contraseña actual para confirmar el cambio:');
+    if (!currentPassword) {
+        showMessage('Operación cancelada', 'warning');
+        return;
+    }
+    
+    try {
+        const response = await fetch('/admin/password', {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Basic ' + btoa('admin:' + getAdminPassword())
+            },
+            body: JSON.stringify({
+                currentPassword: currentPassword,
+                newPassword: newPassword
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            showMessage('Contraseña actualizada correctamente', 'success');
+            document.getElementById('newPassword').value = '';
+            // Actualizar la contraseña en memoria
+            localStorage.removeItem('admin_authenticated');
+            showLoginScreen();
+        } else {
+            throw new Error(data.message);
+        }
+    } catch (error) {
+        console.error('Error al cambiar contraseña:', error);
+        showMessage('Error al cambiar contraseña: ' + error.message, 'error');
+    }
 }
 
 async function loadDetailedStats() {

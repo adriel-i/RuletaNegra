@@ -43,17 +43,111 @@ const authMiddleware = (req, res, next) => {
 router.post('/login', (req, res) => {
     const { password } = req.body;
     
-    if (password === process.env.ADMIN_PASSWORD) {
-        res.json({
-            success: true,
-            message: 'Login successful'
-        });
-    } else {
-        res.status(401).json({
+    const db = getDB();
+    
+    // Verificar si hay contraseña personalizada en la base de datos
+    db.get("SELECT password FROM admin_settings WHERE id = 1", (err, row) => {
+        if (err) {
+            console.error('Error al verificar contraseña:', err);
+            // Fallback a contraseña por defecto
+            if (password === process.env.ADMIN_PASSWORD) {
+                res.json({
+                    success: true,
+                    message: 'Login successful'
+                });
+            } else {
+                res.status(401).json({
+                    success: false,
+                    message: 'Invalid password'
+                });
+            }
+            db.close();
+            return;
+        }
+        
+        const storedPassword = row ? row.password : process.env.ADMIN_PASSWORD;
+        
+        if (password === storedPassword) {
+            res.json({
+                success: true,
+                message: 'Login successful'
+            });
+        } else {
+            res.status(401).json({
+                success: false,
+                message: 'Invalid password'
+            });
+        }
+        
+        db.close();
+    });
+});
+
+// PUT /admin/password - Cambiar contraseña del admin (protegido)
+router.put('/password', authMiddleware, (req, res) => {
+    const { currentPassword, newPassword } = req.body;
+    
+    if (!currentPassword || !newPassword) {
+        return res.status(400).json({
             success: false,
-            message: 'Invalid password'
+            message: 'Se requieren contraseña actual y nueva'
         });
     }
+    
+    if (newPassword.length < 6) {
+        return res.status(400).json({
+            success: false,
+            message: 'La nueva contraseña debe tener al menos 6 caracteres'
+        });
+    }
+    
+    const db = getDB();
+    
+    // Verificar contraseña actual
+    db.get("SELECT password FROM admin_settings WHERE id = 1", (err, row) => {
+        if (err) {
+            console.error('Error al verificar contraseña:', err);
+            return res.status(500).json({
+                success: false,
+                message: 'Error al verificar contraseña'
+            });
+        }
+        
+        const storedPassword = row ? row.password : process.env.ADMIN_PASSWORD;
+        
+        if (currentPassword !== storedPassword) {
+            db.close();
+            return res.status(401).json({
+                success: false,
+                message: 'La contraseña actual es incorrecta'
+            });
+        }
+        
+        // Actualizar contraseña
+        const query = `
+            INSERT INTO admin_settings (id, password)
+            VALUES (1, ?)
+            ON CONFLICT(id) DO UPDATE SET password = ?
+        `;
+        
+        db.run(query, [newPassword, newPassword], function(err) {
+            if (err) {
+                console.error('Error al actualizar contraseña:', err);
+                db.close();
+                return res.status(500).json({
+                    success: false,
+                    message: 'Error al actualizar contraseña'
+                });
+            }
+            
+            res.json({
+                success: true,
+                message: 'Contraseña actualizada correctamente'
+            });
+            
+            db.close();
+        });
+    });
 });
 
 // GET /admin/participantes - Obtener todos los participantes (protegido)

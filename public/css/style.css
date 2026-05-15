@@ -1,4 +1,4 @@
-/* ===== VARIABLES GORRA NEGRA TATUAJES hero ===== */
+/* ===== VARIABLES GORRA NEGRA TATUAJES roulette-wrapper pointer-arrow ===== */
 :root {
     /* Paleta Principal */
     --primary-color: #00B8D9; /* Azul neón/turquesa del logo */
@@ -61,6 +61,8 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
     position: relative;
+    width: 100%;
+    max-width: 100vw;
 }
 
 /* Fondo con textura sutil */
@@ -87,6 +89,9 @@ body > * {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 /* ===== LOADER GORRA NEGRA ===== */
@@ -147,12 +152,17 @@ body > * {
     z-index: 1000;
     box-shadow: var(--shadow-dark), 0 0 15px rgba(0, 184, 217, 0.3);
     border-bottom: 1px solid var(--primary-color);
+    width: 100%;
+    max-width: 100vw;
 }
 
 .header .container {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
 }
 
 .logo {
@@ -160,6 +170,8 @@ body > * {
     align-items: center;
     gap: 15px;
     justify-content: center;
+    flex: 1;
+    min-width: 0;
 }
 
 .logo-icon {
@@ -185,6 +197,9 @@ body > * {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .header-stats {
@@ -192,6 +207,7 @@ body > * {
     gap: 2rem;
     justify-content: center;
     width: 100%;
+    flex-wrap: wrap;
 }
 
 .stat-item {
@@ -201,6 +217,8 @@ body > * {
     border: 1px solid rgba(0, 184, 217, 0.3);
     border-radius: 8px;
     backdrop-filter: blur(10px);
+    min-width: 0;
+    flex: 0 0 auto;
 }
 
 .stat-number {
@@ -614,6 +632,8 @@ body > * {
     box-shadow: var(--shadow-neon);
     animation: slideUp 0.3s ease;
     backdrop-filter: blur(20px);
+    margin: 1rem;
+    max-width: calc(100vw - 2rem);
 }
 
 @keyframes fadeIn {
@@ -640,6 +660,7 @@ body > * {
     border-bottom: 1px solid rgba(0, 184, 217, 0.3);
     background: rgba(0, 184, 217, 0.05);
     position: relative;
+    flex-shrink: 0;
 }
 
 .modal-close {
@@ -659,6 +680,9 @@ body > * {
     background-clip: text;
     text-transform: uppercase;
     letter-spacing: 1px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
 }
 
 .modal-close {
@@ -686,6 +710,8 @@ body > * {
 
 .modal-body {
     padding: 2rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .prize-result {
@@ -698,6 +724,7 @@ body > * {
     margin-bottom: 1rem;
     filter: drop-shadow(0 0 20px rgba(0, 184, 217, 0.5));
     animation: prizeGlow 2s ease-in-out infinite alternate;
+    max-width: 100%;
 }
 
 @keyframes prizeGlow {
@@ -764,6 +791,9 @@ body > * {
     margin: 0.5rem 0;
     letter-spacing: 2px;
     text-shadow: 0 0 10px rgba(0, 184, 217, 0.5);
+    word-break: break-all;
+    overflow-wrap: break-word;
+    max-width: 100%;
 }
 
 .code-instruction {
@@ -903,19 +933,21 @@ body > * {
     
     .header .container {
         flex-direction: column;
-        gap: 1rem;
+        gap: 0.75rem;
         align-items: center;
         text-align: center;
-        padding: 1rem 0;
+        padding: 0.75rem 0;
     }
     
     .header {
-        padding: 1.5rem 0;
+        padding: 0.75rem 0;
     }
     
     .logo h1 {
         font-size: 1.1rem;
         line-height: 1.3;
+        white-space: normal;
+        word-wrap: break-word;
     }
     
     .logo {
@@ -926,12 +958,30 @@ body > * {
     }
     
     .logo-img {
-        height: 60px;
-        max-width: 60px;
+        height: 50px;
+        max-width: 50px;
+    }
+    
+    .header-stats {
+        gap: 0.75rem;
+        justify-content: center;
+    }
+    
+    .stat-item {
+        padding: 8px 12px;
+        min-width: auto;
+    }
+    
+    .stat-number {
+        font-size: 1.1rem;
+    }
+    
+    .stat-label {
+        font-size: 0.65rem;
     }
     
     .main {
-        padding: 7rem 0 4rem;
+        padding: 6rem 0 4rem;
     }
     
     .hero {
@@ -941,6 +991,7 @@ body > * {
     .hero-title {
         font-size: 2.5rem;
         letter-spacing: 2px;
+        word-wrap: break-word;
     }
     
     .hero-subtitle {
@@ -960,9 +1011,28 @@ body > * {
         padding: 1.5rem;
     }
     
+    .roulette-canvas-container {
+        margin-bottom: 1.5rem;
+    }
+    
+    .roulette-pointer {
+        top: -8px;
+    }
+    
+    .pointer-arrow {
+        border-left: 15px solid transparent;
+        border-right: 15px solid transparent;
+        border-top: 30px solid var(--primary-color);
+    }
+    
     #rouletteCanvas {
         width: 280px;
         height: 280px;
+    }
+    
+    .spin-button-container {
+        margin-top: 1.5rem;
+        margin-top: -15px;
     }
     
     .spin-button {
@@ -990,7 +1060,9 @@ body > * {
     
     .modal-content {
         width: 95%;
-        max-height: 85vh;
+        max-height: 90vh;
+        margin: 0.5rem;
+        max-width: calc(100vw - 1rem);
     }
     
     .modal-header {
@@ -1002,26 +1074,110 @@ body > * {
     }
     
     .modal-body {
-        padding: 1.5rem;
+        padding: 1rem;
+        overflow-y: auto;
+    }
+    
+    .prize-result-icon {
+        font-size: 3rem;
+    }
+    
+    .prize-result-title {
+        font-size: 1.5rem;
+    }
+    
+    .code-display {
+        font-size: 1.2rem;
+        letter-spacing: 1px;
     }
 }
 
 @media (max-width: 480px) {
-    .prizes-grid {
-        grid-template-columns: 1fr;
+    .container {
+        padding: 0 12px;
     }
     
-    .modal-content {
-        width: 95%;
-        margin: 1rem;
+    .header .container {
+        gap: 0.5rem;
+        padding: 0.5rem 0;
+    }
+    
+    .header {
+        padding: 0.5rem 0;
+    }
+    
+    .logo h1 {
+        font-size: 0.95rem;
+        line-height: 1.2;
+        white-space: normal;
+        word-wrap: break-word;
+    }
+    
+    .logo-img {
+        height: 40px;
+        max-width: 40px;
+    }
+    
+    .header-stats {
+        gap: 0.5rem;
+    }
+    
+    .stat-item {
+        padding: 6px 10px;
+    }
+    
+    .stat-number {
+        font-size: 1rem;
+    }
+    
+    .stat-label {
+        font-size: 0.6rem;
+    }
+    
+    .main {
+        padding: 5rem 0 2rem;
+    }
+    
+    .hero {
+        padding: 1.5rem 0 1rem;
     }
     
     .hero-title {
         font-size: 2rem;
+        letter-spacing: 1px;
+        word-wrap: break-word;
     }
     
     .hero-subtitle {
         font-size: 1rem;
+        letter-spacing: 1px;
+    }
+    
+    .hero-badge {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.75rem;
+    }
+    
+    .roulette-container {
+        gap: 1.5rem;
+    }
+    
+    .roulette-wrapper {
+        padding: 1rem;
+    }
+    
+    .roulette-canvas-container {
+        margin-bottom: 1rem;
+    }
+    
+    .roulette-pointer {
+        top: -5px;
+    }
+    
+    .pointer-arrow {
+        border-left: 12px solid transparent;
+        border-right: 12px solid transparent;
+        border-top: 24px solid var(--primary-color);
     }
     
     #rouletteCanvas {
@@ -1029,63 +1185,609 @@ body > * {
         height: 250px;
     }
     
+    .spin-button-container {
+        margin-top: 1rem;
+        margin-top: -25px;
+    }
+    
     .spin-button {
         padding: 0.875rem 1.5rem;
         font-size: 1rem;
     }
     
-    .footer {
-        padding: 1.5rem 0;
+    .prizes-list {
+        padding: 1rem;
     }
     
-    .footer .social-links {
-        gap: 0.75rem;
+    .prizes-title {
+        font-size: 1.2rem;
     }
-}
+    
+    .prizes-grid {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .prize-item {
+        padding: 0.75rem;
+    }
+    
+    .modal-content {
+        width: 95%;
+        max-height: 90vh;
+        margin: 0.5rem;
+        max-width: calc(100vw - 1rem);
+    }
+    
+    .modal-header {
+        padding: 0.75rem;
+    }
+    
+    .modal-header h3 {
+        font-size: 1rem;
+    }
+    
+    .modal-close {
+        width: 32px;
+        height: 32px;
+        font-size: 1.5rem;
+        right: 0.75rem;
+    }
+    
+    .modal-body {
+        padding: 0.75rem;
+    }
+    
+    .prize-result-icon {
+        font-size: 2.5rem;
+    }
+    
+    .prize-result-title {
+        font-size: 1.25rem;
+    }
+    
+    .code-display {
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+    
+    .code-instruction {
+        font-size: 0.75rem;
+    }
     
     .result-actions {
         flex-direction: column;
-        gap: 0.75rem;
+        gap: 0.5rem;
     }
     
     .btn-share,
     .btn-download,
     .btn-close {
         width: 100%;
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
     }
-
     
-@media (max-width: 480px) {
+    .footer {
+        padding: 1rem 0;
+    }
+    
+    .footer .logo {
+        font-size: 1.5rem;
+    }
+    
+    .footer p {
+        font-size: 0.75rem;
+    }
+    
+    .footer .social-links {
+        gap: 0.5rem;
+    }
+    
+    .footer .social-links a {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 430px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    .header .container {
+        gap: 0.4rem;
+        padding: 0.4rem 0;
+    }
+    
+    .header {
+        padding: 0.4rem 0;
+    }
+    
+    .logo h1 {
+        font-size: 0.9rem;
+        line-height: 1.2;
+    }
+    
+    .logo-img {
+        height: 38px;
+        max-width: 38px;
+    }
+    
+    .header-stats {
+        gap: 0.4rem;
+    }
+    
+    .stat-item {
+        padding: 5px 8px;
+    }
+    
+    .stat-number {
+        font-size: 0.95rem;
+    }
+    
+    .stat-label {
+        font-size: 0.55rem;
+    }
+    
+    .main {
+        padding: 4.5rem 0 2rem;
+    }
+    
+    .hero-title {
+        font-size: 1.8rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.95rem;
+    }
+    
+    .roulette-canvas-container {
+        margin-bottom: 0.85rem;
+    }
+    
+    .roulette-pointer {
+        top: -6px;
+    }
+    
+    .pointer-arrow {
+        border-left: 14px solid transparent;
+        border-right: 14px solid transparent;
+        border-top: 22px solid var(--primary-color);
+        margin-top: 15px;
+    }
+    
+    #rouletteCanvas {
+        width: 230px;
+        height: 230px;
+    }
+    
+    .spin-button-container {
+        margin-top: 0.85rem;
+        margin-top: -25px;
+    }
+    
+    .spin-button {
+        padding: 0.8rem 1.3rem;
+        font-size: 0.95rem;
+    }
+    
+    .modal-content {
+        width: 98%;
+        margin: 0.25rem;
+        max-width: calc(100vw - 0.5rem);
+    }
+    
+    .modal-header {
+        padding: 0.6rem;
+    }
+    
+    .modal-header h3 {
+        font-size: 0.95rem;
+    }
+    
+    .modal-close {
+        width: 28px;
+        height: 28px;
+        font-size: 1.25rem;
+    }
+    
+    .modal-body {
+        padding: 0.6rem;
+    }
+    
+    .prize-result-icon {
+        font-size: 2.1rem;
+    }
+    
+    .prize-result-title {
+        font-size: 1.15rem;
+    }
+    
+    .code-display {
+        font-size: 0.95rem;
+        letter-spacing: 0.75px;
+    }
+}
+
+@media (max-width: 390px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    .header .container {
+        gap: 0.4rem;
+        padding: 0.4rem 0;
+    }
+    
+    .header {
+        padding: 0.4rem 0;
+    }
+    
+    .logo h1 {
+        font-size: 0.88rem;
+        line-height: 1.2;
+    }
+    
+    .logo-img {
+        height: 36px;
+        max-width: 36px;
+    }
+    
+    .header-stats {
+        gap: 0.4rem;
+    }
+    
+    .stat-item {
+        padding: 5px 8px;
+    }
+    
+    .stat-number {
+        font-size: 0.92rem;
+    }
+    
+    .stat-label {
+        font-size: 0.55rem;
+    }
+    
+    .main {
+        padding: 4.5rem 0 2rem;
+    }
+    
+    .hero-title {
+        font-size: 1.78rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.92rem;
+    }
+    
+    .roulette-canvas-container {
+        margin-bottom: 0.8rem;
+    }
+    
+    .roulette-pointer {
+        top: -5px;
+    }
+    
+    .pointer-arrow {
+        border-left: 14px solid transparent;
+        border-right: 14px solid transparent;
+        border-top: 25px solid var(--primary-color);
+        margin-top: 30px;
+    }
+    
+    #rouletteCanvas {
+        width: 225px;
+        height: 225px;
+    }
+    
+    .spin-button-container {
+        margin-top: 0.8rem;
+        margin-top: -40px;
+    }
+    
+    .spin-button {
+        padding: 0.78rem 1.28rem;
+        font-size: 0.92rem;
+    }
+    
+    .modal-content {
+        width: 98%;
+        margin: 0.25rem;
+        max-width: calc(100vw - 0.5rem);
+    }
+    
+    .modal-header {
+        padding: 0.6rem;
+    }
+    
+    .modal-header h3 {
+        font-size: 0.92rem;
+    }
+    
+    .modal-close {
+        width: 28px;
+        height: 28px;
+        font-size: 1.25rem;
+    }
+    
+    .modal-body {
+        padding: 0.6rem;
+    }
+    
+    .prize-result-icon {
+        font-size: 2.05rem;
+    }
+    
+    .prize-result-title {
+        font-size: 1.12rem;
+    }
+    
+    .code-display {
+        font-size: 0.92rem;
+        letter-spacing: 0.6px;
+    }
+}
+
+@media (max-width: 375px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    .header .container {
+        gap: 0.4rem;
+        padding: 0.4rem 0;
+    }
+    
+    .header {
+        padding: 0.4rem 0;
+    }
+    
+    .logo h1 {
+        font-size: 0.85rem;
+        line-height: 1.2;
+    }
+    
+    .logo-img {
+        height: 35px;
+        max-width: 35px;
+    }
+    
+    .header-stats {
+        gap: 0.4rem;
+    }
+    
+    .stat-item {
+        padding: 5px 8px;
+    }
+    
+    .stat-number {
+        font-size: 0.9rem;
+    }
+    
+    .stat-label {
+        font-size: 0.55rem;
+    }
+    
+    .main {
+        padding: 4.5rem 0 2rem;
+    }
+    
     .hero-title {
         font-size: 1.75rem;
     }
     
-    .logo h1 {
-        font-size: 1.25rem;
+    .hero-subtitle {
+        font-size: 0.9rem;
     }
     
-    .stat-number {
-        font-size: 1.25rem;
+    .roulette-canvas-container {
+        margin-bottom: 0.75rem;
+    }
+    
+    .roulette-pointer {
+        top: -4px;
+    }
+    
+    .pointer-arrow {
+        border-left: 14px solid transparent;
+        border-right: 14px solid transparent;
+        border-top: 25px solid var(--primary-color);
+        margin-top: 38px;
     }
     
     #rouletteCanvas {
-        width: 250px;
-        height: 250px;
+        width: 220px;
+        height: 220px;
+    }
+    
+    .spin-button-container {
+        margin-top: 0.75rem;
+        margin-top: -55px;
     }
     
     .spin-button {
-        padding: 0.875rem 1.5rem;
-        font-size: 1.125rem;
+        padding: 0.75rem 1.25rem;
+        font-size: 0.9rem;
     }
     
-    .prizes-list {
-        padding: 1.5rem;
+    .modal-content {
+        width: 98%;
+        margin: 0.25rem;
+        max-width: calc(100vw - 0.5rem);
+    }
+    
+    .modal-header {
+        padding: 0.6rem;
+    }
+    
+    .modal-header h3 {
+        font-size: 0.9rem;
+    }
+    
+    .modal-close {
+        width: 28px;
+        height: 28px;
+        font-size: 1.25rem;
     }
     
     .modal-body {
-        padding: 1.5rem;
+        padding: 0.6rem;
+    }
+    
+    .prize-result-icon {
+        font-size: 2rem;
+    }
+    
+    .prize-result-title {
+        font-size: 1.1rem;
+    }
+    
+    .code-display {
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
     }
 }
+
+@media (max-width: 320px) {
+    .container {
+        padding: 0 8px;
+    }
+    
+    .header .container {
+        gap: 0.3rem;
+        padding: 0.3rem 0;
+    }
+    
+    .header {
+        padding: 0.3rem 0;
+    }
+    
+    .logo h1 {
+        font-size: 0.75rem;
+        line-height: 1.1;
+    }
+    
+    .logo-img {
+        height: 30px;
+        max-width: 30px;
+    }
+    
+    .header-stats {
+        gap: 0.3rem;
+    }
+    
+    .stat-item {
+        padding: 4px 6px;
+    }
+    
+    .stat-number {
+        font-size: 0.8rem;
+    }
+    
+    .stat-label {
+        font-size: 0.5rem;
+    }
+    
+    .main {
+        padding: 4rem 0 2rem;
+    }
+    
+    .hero-title {
+        font-size: 1.5rem;
+        letter-spacing: 0.5px;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.8rem;
+    }
+    
+    .hero-badge {
+        padding: 0.3rem 0.5rem;
+        font-size: 0.65rem;
+    }
+    
+    .roulette-canvas-container {
+        margin-bottom: 0.5rem;
+    }
+    
+    .roulette-pointer {
+        top: -3px;
+    }
+    
+    .pointer-arrow {
+        border-left: 12px solid transparent;
+        border-right: 12px solid transparent;
+        border-top: 22px solid var(--primary-color);
+        margin-top: 65px;
+    }
+    
+    #rouletteCanvas {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .spin-button-container {
+        margin-top: 0.5rem;
+        margin-top: -70px;
+    }
+    .roulette-wrapper {
+        height: 500px;
+    }
+    .spin-button {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .modal-content {
+        width: 98%;
+        margin: 0.2rem;
+        max-width: calc(100vw - 0.4rem);
+    }
+    
+    .modal-header {
+        padding: 0.5rem;
+    }
+    
+    .modal-header h3 {
+        font-size: 0.85rem;
+    }
+    
+    .modal-close {
+        width: 24px;
+        height: 24px;
+        font-size: 1.1rem;
+    }
+    
+    .modal-body {
+        padding: 0.5rem;
+    }
+    
+    .prize-result-icon {
+        font-size: 1.75rem;
+    }
+    
+    .prize-result-title {
+        font-size: 1rem;
+    }
+    
+    .code-display {
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+    }
+    
+    .code-instruction {
+        font-size: 0.65rem;
+    }
+    
+    .btn-share,
+    .btn-download,
+    .btn-close {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+    }
+}
+
 
 /* ===== ACCESSIBILITY ===== */
 @media (prefers-reduced-motion: reduce) {

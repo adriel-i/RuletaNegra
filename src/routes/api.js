@@ -14,12 +14,42 @@ function getDB() {
     return new sqlite3.Database(dbPath);
 }
 
+// Función para obtener la IP real del cliente
+const getClientIP = (req) => {
+    // Verificar headers de proxy primero
+    const forwarded = req.get('X-Forwarded-For');
+    if (forwarded) {
+        // X-Forwarded-For puede tener múltiples IPs, la primera es la del cliente real
+        return forwarded.split(',')[0].trim();
+    }
+    
+    const realIP = req.get('X-Real-IP');
+    if (realIP) {
+        return realIP;
+    }
+    
+    // Fallback a IP directa
+    let ip = req.ip || req.connection.remoteAddress || 'unknown';
+    
+    // Convertir IPv6 localhost a IPv4
+    if (ip === '::1' || ip === '::ffff:127.0.0.1') {
+        ip = '127.0.0.1';
+    }
+    
+    // Remover prefijo IPv6 si existe
+    if (ip.startsWith('::ffff:')) {
+        ip = ip.substring(7);
+    }
+    
+    return ip;
+};
+
 // Middleware para obtener fingerprint del cliente
 const getFingerprint = (req) => {
     const userAgent = req.get('User-Agent') || '';
     const acceptLanguage = req.get('Accept-Language') || '';
     const acceptEncoding = req.get('Accept-Encoding') || '';
-    const ip = req.ip || req.connection.remoteAddress;
+    const ip = getClientIP(req);
     
     // Crear fingerprint básico
     const fingerprint = crypto.createHash('sha256')
@@ -68,7 +98,7 @@ router.get('/verificar', (req, res) => {
 // POST /api/girar - Girar la ruleta
 router.post('/girar', (req, res) => {
     const db = getDB();
-    const ip = req.ip || req.connection.remoteAddress;
+    const ip = getClientIP(req);
     const fingerprint = getFingerprint(req);
     const cookieId = req.cookies[process.env.COOKIE_NAME] || null;
     

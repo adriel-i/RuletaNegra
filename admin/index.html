@@ -188,21 +188,21 @@
                                 <div class="setting-item">
                                     <label>Cambiar Contraseña Admin</label>
                                     <input type="password" id="newPassword" placeholder="Nueva contraseña">
-                                    <button class="btn-secondary" onclick="changeAdminPassword()">Cambiar</button>
+                                    <button class="btn-secondary" id="changePasswordBtn">Cambiar</button>
                                 </div>
                             </div>
                             
                             <div class="setting-card">
                                 <h3>📊 Estadísticas</h3>
                                 <div class="setting-item">
-                                    <button class="btn-primary" onclick="loadDetailedStats()">Actualizar Estadísticas</button>
+                                    <button class="btn-primary" id="loadStatsBtn">Actualizar Estadísticas</button>
                                 </div>
                             </div>
                             
                             <div class="setting-card">
                                 <h3>🗑️ Mantenimiento</h3>
                                 <div class="setting-item">
-                                    <button class="btn-danger" onclick="confirmResetAll()">Reiniciar Sistema Completo</button>
+                                    <button class="btn-danger" id="resetSystemBtn">Reiniciar Sistema Completo</button>
                                 </div>
                             </div>
                         </div>

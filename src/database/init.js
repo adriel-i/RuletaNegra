@@ -40,6 +40,19 @@ function initDatabase() {
         }
     });
     
+    // Crear tabla de configuración del admin
+    db.run(`CREATE TABLE IF NOT EXISTS admin_settings (
+        id INTEGER PRIMARY KEY,
+        password TEXT NOT NULL,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )`, (err) => {
+        if (err) {
+            console.error('Error al crear tabla admin_settings:', err.message);
+        } else {
+            console.log('Tabla admin_settings creada o ya existe.');
+        }
+    });
+    
     // MODO PRUEBA: Eliminar tabla participantes para permitir múltiples giros
     // TODO: Re-habilitar restricción UNIQUE para producción
     console.log('MODO PRUEBA: Eliminando restricción UNIQUE de participantes');

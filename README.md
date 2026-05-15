@@ -273,6 +273,78 @@ Los premios se configuran desde el panel administrativo:
    - Configurar variables de entorno en el dashboard
    - Deploy automático en cada push
 
+### Opción 3: Glitch (Gratis - Recomendado para SQLite)
+
+Glitch es ideal para este proyecto porque:
+- ✅ **Completamente gratuito**
+- ✅ **SQLite funciona perfectamente** (archivos persisten)
+- ✅ **Fácil de usar** - no requiere configuración compleja
+- ✅ **Ideal para proyectos pequeños y prototipos**
+
+#### Pasos para desplegar en Glitch:
+
+**Método A: Importar desde GitHub**
+1. Ve a [glitch.com](https://glitch.com)
+2. Crea una cuenta o inicia sesión
+3. Haz clic en "New Project" → "Import from GitHub"
+4. Ingresa la URL de tu repositorio
+5. Glitch clonará el proyecto automáticamente
+6. Configura las variables de entorno en el archivo `.env`:
+   ```env
+   PORT=3000
+   NODE_ENV=production
+   DB_PATH=./src/database/ruleta.db
+   SESSION_SECRET=tu_secreto_unico_aqui
+   ADMIN_PASSWORD=tu_contraseña_segura
+   RATE_LIMIT_WINDOW_MS=900000
+   RATE_LIMIT_MAX_REQUESTS=100
+   COOKIE_NAME=ruleta_session
+   COOKIE_MAX_AGE=86400000
+   ```
+7. El proyecto se iniciará automáticamente
+8. Accede a tu app en la URL que Glitch te proporciona
+
+**Método B: Subir archivos directamente**
+1. Ve a [glitch.com](https://glitch.com)
+2. Crea una cuenta o inicia sesión
+3. Haz clic en "New Project" → "glitch-hello-node"
+4. Elimina los archivos de ejemplo
+5. Sube todos los archivos de tu proyecto:
+   - Arrastra y suelta los archivos o
+   - Usa el botón "Upload" para subir cada archivo
+6. Asegúrate de subir:
+   - `server.js`
+   - `package.json`
+   - `public/` (carpeta completa)
+   - `admin/` (carpeta completa)
+   - `src/` (carpeta completa)
+7. Crea el archivo `.env` con las variables de entorno
+8. Glitch detectará automáticamente `package.json` e instalará dependencias
+9. La app se iniciará automáticamente
+
+#### Configuración específica para Glitch:
+
+El proyecto ya está configurado para Glitch:
+- ✅ `server.js` usa `process.env.PORT || 3000` (línea 19)
+- ✅ `package.json` tiene `"start": "node server.js"`
+- ✅ SQLite funciona en Glitch (archivos persisten en `/app`)
+
+#### Limitaciones de Glitch:
+- La app se "duerme" después de 5 minutos de inactividad
+- Se despierta automáticamente cuando alguien accede
+- Tiempo de cold start: ~5-10 segundos
+- Almacenamiento: 200MB (suficiente para este proyecto)
+- Ancho de banda: 4000 requests/hora
+
+#### Monitoreo en Glitch:
+- Ve a la pestaña "Logs" para ver la salida del servidor
+- Usa "Tools" → "Console" para ejecutar comandos
+- La base de datos SQLite se guarda en `/app/src/database/ruleta.db`
+
+#### Actualizar el proyecto en Glitch:
+- Si usaste GitHub: haz push y Glitch se actualizará automáticamente
+- Si subiste archivos: reemplaza los archivos modificados manualmente
+
 ## 🔧 Mantenimiento
 
 ### Tareas Regulares

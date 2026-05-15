@@ -1,4 +1,4 @@
-/* ===== VARIABLES GORRA NEGRA ADMIN ===== */
+/* ===== VARIABLES GORRA NEGRA ADMIN .pointer-arrow ===== */
 :root {
     /* Paleta Principal */
     --primary-color: #00B8D9;
@@ -356,10 +356,10 @@ body > * {
     display: flex;
     gap: 0.5rem;
     margin-bottom: 2rem;
-    background: var(--white);
+    background: var(--dark-gray);
     padding: 0.5rem;
     border-radius: var(--border-radius);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-dark);
     overflow-x: auto;
 }
 
@@ -376,15 +376,17 @@ body > * {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    color: var(--white-soft);
 }
 
 .tab-button:hover {
-    background: var(--light-color);
+    background: var(--medium-gray);
+    color: var(--primary-color);
 }
 
 .tab-button.active {
     background: var(--primary-color);
-    color: var(--white);
+    color: var(--white-soft);
 }
 
 .tabs-content {
@@ -644,7 +646,7 @@ body > * {
     background: var(--white);
     border-radius: var(--border-radius);
     max-width: 500px;
-    width: 90%;
+    width: 60%;
     max-height: 90vh;
     overflow-y: auto;
     box-shadow: var(--shadow-xl);
@@ -864,6 +866,360 @@ body > * {
     .settings-grid {
         grid-template-columns: 1fr;
         padding: 1rem;
+    }
+}
+
+@media (max-width: 320px) {
+    /* Container */
+    .container {
+        padding: 0 8px;
+    }
+    
+    /* Login Screen */
+    .login-screen {
+        padding: 10px;
+    }
+    
+    .login-container {
+        max-width: 100%;
+    }
+    
+    .login-card {
+        padding: 1rem;
+        border-radius: 15px;
+    }
+    
+    .login-header h1 {
+        font-size: 1.25rem;
+        letter-spacing: 1px;
+    }
+    
+    .login-header p {
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+    }
+    
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    
+    .form-group label {
+        font-size: 0.75rem;
+        margin-bottom: 0.4rem;
+    }
+    
+    .form-group input {
+        padding: 0.6rem 0.75rem;
+        font-size: 0.9rem;
+    }
+    
+    .login-button {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+    }
+    
+    .login-error {
+        font-size: 0.8rem;
+        padding: 0.5rem;
+    }
+    
+    /* Admin Dashboard */
+    .admin-header {
+        padding: 0.5rem 0;
+    }
+    
+    .header-content {
+        padding: 0.5rem 0;
+        gap: 0.5rem;
+    }
+    
+    .logo {
+        gap: 0.5rem;
+    }
+    
+    .logo-icon {
+        font-size: 1.25rem;
+    }
+    
+    .logo h1 {
+        font-size: 1rem;
+    }
+    
+    .logout-button {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.75rem;
+    }
+    
+    /* Main Content */
+    .admin-main {
+        padding: 1rem 0;
+    }
+    
+    /* Stats Section */
+    .stats-section {
+        margin-bottom: 1rem;
+    }
+    
+    .stats-section h2 {
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    
+    .stat-card {
+        padding: 0.75rem;
+        gap: 0.5rem;
+    }
+    
+    .stat-icon {
+        font-size: 1.5rem;
+        width: 40px;
+        height: 40px;
+    }
+    
+    .stat-content h3 {
+        font-size: 1.25rem;
+    }
+    
+    .stat-content p {
+        font-size: 0.7rem;
+    }
+    
+    /* Tabs */
+    .tabs-navigation {
+        padding: 0.4rem;
+        gap: 0.25rem;
+        margin-bottom: 1rem;
+    }
+    
+    .tab-button {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+        gap: 0.25rem;
+        border-radius: 6px;
+    }
+    
+    .tab-button span {
+        font-size: 0.75rem;
+    }
+    
+    /* Tab Content */
+    .tab-header {
+        padding: 0.75rem;
+        gap: 0.5rem;
+    }
+    
+    .tab-header h2 {
+        font-size: 0.9rem;
+    }
+    
+    .tab-actions {
+        gap: 0.25rem;
+        width: 100%;
+    }
+    
+    /* Buttons */
+    .btn-primary,
+    .btn-secondary,
+    .btn-danger {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.7rem;
+        gap: 0.25rem;
+        border-radius: 6px;
+    }
+    
+    .btn-primary span,
+    .btn-secondary span,
+    .btn-danger span {
+        font-size: 0.7rem;
+    }
+    
+    /* Tables */
+    .participants-table-container,
+    .prizes-table-container {
+        padding: 0.5rem;
+    }
+    
+    .participants-table,
+    .prizes-table {
+        font-size: 0.7rem;
+    }
+    
+    .participants-table th,
+    .prizes-table th {
+        padding: 0.4rem;
+        font-size: 0.65rem;
+    }
+    
+    .participants-table td,
+    .prizes-table td {
+        padding: 0.4rem;
+        font-size: 0.65rem;
+    }
+    
+    .table-actions {
+        gap: 0.25rem;
+    }
+    
+    .btn-edit,
+    .btn-delete,
+    .btn-toggle {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.65rem;
+    }
+    
+    .color-preview {
+        width: 15px;
+        height: 15px;
+    }
+    
+    .status-badge {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.65rem;
+    }
+    
+    /* Settings */
+    .settings-grid {
+        grid-template-columns: 1fr;
+        padding: 0.75rem;
+        gap: 0.75rem;
+    }
+    
+    .setting-card {
+        padding: 0.75rem;
+    }
+    
+    .setting-card h3 {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .setting-item {
+        margin-bottom: 0.5rem;
+    }
+    
+    .setting-item label {
+        font-size: 0.75rem;
+        margin-bottom: 0.3rem;
+    }
+    
+    .setting-item input {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.8rem;
+        margin-bottom: 0.3rem;
+    }
+    
+    /* Modals */
+    .modal-content {
+        width: 98%;
+        max-height: 95vh;
+        margin: 0.25rem;
+        border-radius: 15px;
+    }
+    
+    .modal-header {
+        padding: 0.6rem;
+    }
+    
+    .modal-header h3 {
+        font-size: 0.9rem;
+    }
+    
+    .modal-close {
+        width: 28px;
+        height: 28px;
+        font-size: 1.25rem;
+    }
+    
+    .modal-body {
+        padding: 0.6rem;
+    }
+    
+    .form-group {
+        margin-bottom: 0.75rem;
+    }
+    
+    .form-group label {
+        font-size: 0.75rem;
+    }
+    
+    .form-group input {
+        padding: 0.5rem 0.6rem;
+        font-size: 0.85rem;
+    }
+    
+    .probability-input-container {
+        gap: 5px;
+    }
+    
+    .probability-display {
+        min-width: 50px;
+        font-size: 12px;
+    }
+    
+    .form-hint {
+        font-size: 0.65rem;
+        margin-top: 3px;
+    }
+    
+    .icon-upload-container {
+        gap: 0.5rem;
+    }
+    
+    .icon-preview {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .icon-placeholder {
+        font-size: 1.5rem;
+    }
+    
+    .icon-upload-container button {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.7rem;
+        gap: 0.25rem;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+    
+    .form-actions button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* Messages */
+    .message-container {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+    }
+    
+    .message {
+        padding: 0.6rem 0.75rem;
+        min-width: auto;
+        margin-bottom: 0.5rem;
+    }
+    
+    .message-icon {
+        font-size: 1rem;
+    }
+    
+    .message-title {
+        font-size: 0.8rem;
+    }
+    
+    .message-text {
+        font-size: 0.7rem;
     }
 }
 

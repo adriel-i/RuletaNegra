@@ -56,6 +56,10 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(cookieParser());
 
+// Rutas API
+app.use('/api', apiRoutes);
+app.use('/admin', adminRoutes);
+
 // Servir archivos estáticos
 app.use('/public', express.static(path.join(__dirname, 'public')));
 app.use('/admin', express.static(path.join(__dirname, 'admin')));
@@ -68,10 +72,6 @@ app.get('/', (req, res) => {
 app.get('/admin', (req, res) => {
     res.sendFile(path.join(__dirname, 'admin', 'index.html'));
 });
-
-// Rutas API
-app.use('/api', apiRoutes);
-app.use('/admin', adminRoutes);
 
 // Middleware de manejo de errores
 app.use((err, req, res, next) => {
