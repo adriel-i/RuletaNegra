@@ -1,7 +1,7 @@
 services:
   - type: web
-    name: ruleta-virtual
-    env: node
+    name: ruleta-negra
+    runtime: node
     plan: free
     buildCommand: npm install
     startCommand: node server.js
@@ -10,3 +10,7 @@ services:
         value: production
       - key: PORT
         value: 3000
+    disk:
+      name: data
+      mountPath: /opt/render/project/src/database
+      sizeGB: 1
