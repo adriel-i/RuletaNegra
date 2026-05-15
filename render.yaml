@@ -1,16 +1,9 @@
 services:
   - type: web
     name: ruleta-negra
-    runtime: node
-    plan: free
+    env: node
     buildCommand: npm install
     startCommand: node server.js
     envVars:
       - key: NODE_ENV
         value: production
-      - key: PORT
-        value: 3000
-    disk:
-      name: data
-      mountPath: /opt/render/project/src/database
-      sizeGB: 1
